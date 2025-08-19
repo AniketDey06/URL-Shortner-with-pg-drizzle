@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createShortURL } from "../controllers/url.controllers.js";
-import { authenticationMiddleware } from '../middlewares/auth.middleware.js'
+import { authenticationMiddleware, ensureAuthenticated } from '../middlewares/auth.middleware.js'
 
 const urlRouter = Router()
 

@@ -1,8 +1,7 @@
 import { nanoid } from 'nanoid'
 
-import { db } from "../db/index.js"
-import { urlsTable } from "../models/index.js"
 import { shorntenPostRequstBodySchema } from "../validation/requset.validation.js"
+import { createShortenURL } from '../services/url.service.js'
 
 export const createShortURL = async (req, res) => {
     const validationResult = await shorntenPostRequstBodySchema.safeParseAsync(req.body)
@@ -14,14 +13,10 @@ export const createShortURL = async (req, res) => {
 
     const shortCode = code ?? nanoid(6)
 
-    const [result] = await db.insert(urlsTable).values({
+    const result = await createShortenURL({
         shortCode,
         targetURL: url,
         userId: req.user.id,
-    }).returning({
-        id: urlsTable.id,
-        shortCode: urlsTable.shortCode,
-        targetURL: urlsTable.targetURL
     })
 
     return res.status(201).json({
