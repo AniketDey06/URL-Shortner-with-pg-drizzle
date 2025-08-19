@@ -4,7 +4,7 @@ import { authenticationMiddleware } from '../middlewares/auth.middleware.js'
 
 const urlRouter = Router()
 
-urlRouter.post('/shorten', authenticationMiddleware, createShortURL)
+urlRouter.post('/shorten', authenticationMiddleware, ensureAuthenticated, createShortURL)
 
 export {
     urlRouter

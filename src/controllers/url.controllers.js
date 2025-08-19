@@ -5,12 +5,6 @@ import { urlsTable } from "../models/index.js"
 import { shorntenPostRequstBodySchema } from "../validation/requset.validation.js"
 
 export const createShortURL = async (req, res) => {
-    const userID = req.user?.id
-
-    if (!userID) {
-        return res.status(401).json({ error: 'You Must be logged in to access this' })
-    }
-
     const validationResult = await shorntenPostRequstBodySchema.safeParseAsync(req.body)
     if (validationResult.error) {
         return res.status(400).json({ error: validationResult.error.format() })
