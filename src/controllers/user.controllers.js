@@ -1,10 +1,7 @@
-import { db } from "../db/index.js"
-import { usersTable } from "../models/index.js"
 import { loginPostRequstBodySchema, signupPostRequstBodySchema } from "../validation/requset.validation.js"
 import { hasedPasswordWithSalt } from "../utils/hash.js"
+import { createUserToken } from "../utils/token.js"
 import { createUser, getUserByEmail } from "../services/user.service.js"
-
-import jwt from 'jsonwebtoken'
 
 export const signupUser = async (req, res) => {
     const validationResult = await signupPostRequstBodySchema.safeParseAsync(req.body)
@@ -46,7 +43,7 @@ export const loginUser = async (req, res) => {
         return res.status(404).json({ error: `invalid password` })
     }
 
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET)
+    const token = await createUserToken({ id: user.id })
 
     return res.json({ token })
 }

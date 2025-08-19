@@ -11,8 +11,8 @@ export async function createUserToken(payload){
         throw new Error(validationResult.error)
     }
 
-    const payload = validationResult.data
-    const token = jwt.sign(payload, JWT_SECRET)
+    const payloadValidatedData = validationResult.data
+    const token = jwt.sign(payloadValidatedData, JWT_SECRET)
 
     return token
 }
