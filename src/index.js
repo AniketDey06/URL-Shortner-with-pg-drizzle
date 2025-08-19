@@ -4,6 +4,7 @@ import 'dotenv/config'
 import { authenticationMiddleware } from './middlewares/auth.middleware.js'
 
 import { userRouter } from './routes/user.routes.js'
+import { urlRouter } from './routes/url.routes.js'
 
 const app = express()
 const PORT = process.env.PORT ?? 8000
@@ -16,5 +17,6 @@ app.get('/', (req, res) => {
 })
 
 app.use('/user', userRouter)
+app.use(urlRouter)
 
 app.listen(PORT, () => console.log(`server is running on ${PORT}`))
