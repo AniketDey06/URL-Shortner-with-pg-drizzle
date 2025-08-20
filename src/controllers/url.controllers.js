@@ -3,7 +3,7 @@ import { db } from '../db/index.js'
 import { urlsTable } from '../models/index.js'
 
 import { shorntenPostRequstBodySchema } from "../validation/requset.validation.js"
-import { createShortenURL, findUrlByShortcode } from '../services/url.service.js'
+import { createShortenURL, findUrlByShortcode, getUrlcodeByUserLogedin } from '../services/url.service.js'
 import { eq } from 'drizzle-orm'
 
 export const createShortURL = async (req, res) => {
@@ -39,4 +39,10 @@ export const redirectToURL = async (req, res) => {
     }
 
     return res.redirect(result.targetURL);
+}
+
+export const getUrlCodes = async (req, res) => {
+    const codes = await getUrlcodeByUserLogedin({userId: req.user.id})
+
+    return res.json({ codes })
 }

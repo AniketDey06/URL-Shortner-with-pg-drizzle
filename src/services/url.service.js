@@ -17,11 +17,24 @@ export async function createShortenURL({ shortCode, targetURL, userId }) {
 }
 
 export async function findUrlByShortcode({ shortCode }) {
-    const [result] = await db.select({
-        targetURL: urlsTable.targetURL,
-    })
-    .from(urlsTable)
-    .where(eq(urlsTable.shortCode, shortCode))
+    const [result] = await db
+        .select({
+            targetURL: urlsTable.targetURL,
+        })
+        .from(urlsTable)
+        .where(eq(urlsTable.shortCode, shortCode))
 
     return result
+}
+
+export async function getUrlcodeByUserLogedin({ userId }) {
+    const codes = await db
+        .select({
+            shortCode: urlsTable.shortCode,
+            targetURL: urlsTable.targetURL,
+        })
+        .from(urlsTable)
+        .where(eq(urlsTable.userId, userId))
+        
+    return codes;
 }
