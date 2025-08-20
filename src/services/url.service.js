@@ -1,7 +1,8 @@
+import { eq } from "drizzle-orm"
 import { db } from "../db/index.js"
 import { urlsTable } from "../models/index.js"
 
-export async function createShortenURL({ shortCode, targetURL,userId }) {
+export async function createShortenURL({ shortCode, targetURL, userId }) {
     const [result] = await db.insert(urlsTable).values({
         shortCode,
         targetURL,
@@ -11,6 +12,16 @@ export async function createShortenURL({ shortCode, targetURL,userId }) {
         shortCode: urlsTable.shortCode,
         targetURL: urlsTable.targetURL
     })
+
+    return result
+}
+
+export async function findUrlByShortcode({ shortCode }) {
+    const [result] = await db.select({
+        targetURL: urlsTable.targetURL,
+    })
+    .from(urlsTable)
+    .where(eq(urlsTable.shortCode, shortCode))
 
     return result
 }

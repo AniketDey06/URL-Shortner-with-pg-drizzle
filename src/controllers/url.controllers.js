@@ -1,7 +1,10 @@
 import { nanoid } from 'nanoid'
+import { db } from '../db/index.js'
+import { urlsTable } from '../models/index.js'
 
 import { shorntenPostRequstBodySchema } from "../validation/requset.validation.js"
-import { createShortenURL } from '../services/url.service.js'
+import { createShortenURL, findUrlByShortcode } from '../services/url.service.js'
+import { eq } from 'drizzle-orm'
 
 export const createShortURL = async (req, res) => {
     const validationResult = await shorntenPostRequstBodySchema.safeParseAsync(req.body)
@@ -24,4 +27,16 @@ export const createShortURL = async (req, res) => {
         shortCode: result.shortCode,
         targetURL: result.targetURL
     })
+}
+
+export const redirectToURL = async (req, res) => {
+    const code = req.params.shortCode
+
+    const result = await findUrlByShortcode({ shortCode: code })
+
+    if (!result) {
+        return res.status(400).json({ error: 'Invalid URL' })
+    }
+
+    return res.redirect(result.targetURL);
 }
