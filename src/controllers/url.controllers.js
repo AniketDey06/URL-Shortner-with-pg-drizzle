@@ -3,7 +3,7 @@ import { db } from '../db/index.js'
 import { urlsTable } from '../models/index.js'
 
 import { shorntenPostRequstBodySchema } from "../validation/requset.validation.js"
-import { createShortenURL, deleteUrlByIdAndUser, findUrlByShortcode, getUrlcodeByUserLogedin } from '../services/url.service.js'
+import { createShortenURL, deleteUrlByIdAndUser, findUrlByShortcode, getUrlcodeByUserLogedin, updateURLbyShortcode } from '../services/url.service.js'
 import { and, eq } from 'drizzle-orm'
 
 export const createShortURL = async (req, res) => {
@@ -53,4 +53,22 @@ export const deleteURL = async (req, res) => {
     const result = await deleteUrlByIdAndUser({ id, userId: req.user.id })
 
     return res.status(200).json({ deleted: true })
+}
+
+export const updateURL = async (req, res) => {
+    const code = req.params.shortCode
+
+    const existingURL = await findUrlByShortcode({ shortCode: code })
+    if (!existingURL) {
+        return res.status(404).json({ error: 'No URL found with this shortCode' })
+    }
+    
+    const { newURL } = req.body
+    if (!newURL) {
+        return res.status(404).json({ error: 'new-URL Not Found' })
+    }
+
+    const result = await updateURLbyShortcode({ newURL, code })
+
+    return res.status(200).json({ updated: true })
 }

@@ -19,6 +19,7 @@ export async function createShortenURL({ shortCode, targetURL, userId }) {
 export async function findUrlByShortcode({ shortCode }) {
     const [result] = await db
         .select({
+            id: urlsTable.id,
             targetURL: urlsTable.targetURL,
         })
         .from(urlsTable)
@@ -44,6 +45,15 @@ export async function deleteUrlByIdAndUser({ id, userId }) {
         eq(urlsTable.id, id),
         eq(urlsTable.userId, userId),
     ))
+
+    return result
+}
+
+export async function updateURLbyShortcode({ newURL, code }) {
+    const result = await db
+        .update(urlsTable)
+        .set({ targetURL: newURL })
+        .where(eq(urlsTable.shortCode, code))
 
     return result
 }
