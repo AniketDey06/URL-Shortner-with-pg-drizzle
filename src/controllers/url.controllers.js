@@ -3,8 +3,8 @@ import { db } from '../db/index.js'
 import { urlsTable } from '../models/index.js'
 
 import { shorntenPostRequstBodySchema } from "../validation/requset.validation.js"
-import { createShortenURL, findUrlByShortcode, getUrlcodeByUserLogedin } from '../services/url.service.js'
-import { eq } from 'drizzle-orm'
+import { createShortenURL, deleteUrlByIdAndUser, findUrlByShortcode, getUrlcodeByUserLogedin } from '../services/url.service.js'
+import { and, eq } from 'drizzle-orm'
 
 export const createShortURL = async (req, res) => {
     const validationResult = await shorntenPostRequstBodySchema.safeParseAsync(req.body)
@@ -42,7 +42,15 @@ export const redirectToURL = async (req, res) => {
 }
 
 export const getUrlCodes = async (req, res) => {
-    const codes = await getUrlcodeByUserLogedin({userId: req.user.id})
+    const codes = await getUrlcodeByUserLogedin({ userId: req.user.id })
 
     return res.json({ codes })
+}
+
+export const deleteURL = async (req, res) => {
+    const id = req.params.id
+
+    const result = await deleteUrlByIdAndUser({ id, userId: req.user.id })
+
+    return res.status(200).json({ deleted: true })
 }
